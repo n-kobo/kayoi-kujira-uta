@@ -27,6 +27,8 @@ npm run build
 
 `tsc --noEmit` による型チェックの後、`dist/index.html` という単一HTMLファイルが生成されます。お手本MP3のbase64データもこのファイルにすべて埋め込まれるため、`dist/index.html` 1つをそのままコピー・配布すればオフラインで動作します。
 
+完成版の [`dist/index.html`](dist/index.html) はリポジトリにも含めています。ソースを変更したときは、ビルドし直した `dist/index.html` も一緒にコミットしてください（食い違うとCIが失敗します）。
+
 スマホで使う場合は、この `dist/index.html` をGoogle Driveにアップロードし、スマホ側のGoogle Driveアプリから開く運用を想定しています。
 
 その他のコマンド:

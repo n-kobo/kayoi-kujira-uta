@@ -23,3 +23,14 @@ jobs:
         with:
           name: kujira-uta-app
           path: dist/index.html
+      # コミット済みの完成版が、ソースからビルドした結果と一致するか確認する
+      - name: dist/index.html が最新か確認
+        run: |
+          if ! git ls-files --error-unmatch dist/index.html > /dev/null 2>&1; then
+            echo "::error::dist/index.html がコミットされていません。npm run build の結果をコミットしてください。"
+            exit 1
+          fi
+          if ! git diff --quiet -- dist/index.html; then
+            echo "::error::dist/index.html がソースと食い違っています。npm ci と npm run build を実行し、更新された dist/index.html をコミットしてください。"
+            exit 1
+          fi

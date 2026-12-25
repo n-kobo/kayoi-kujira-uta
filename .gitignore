@@ -1,4 +1,6 @@
 node_modules/
-dist/
+# 完成版の dist/index.html だけはgit管理に含める
+dist/*
+!dist/index.html
 *.local
 .DS_Store

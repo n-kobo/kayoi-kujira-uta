@@ -1,0 +1,2 @@
+# ビルド生成物。改行コードを変換せず、巨大な差分も表示しない
+dist/index.html -text -diff linguist-generated
